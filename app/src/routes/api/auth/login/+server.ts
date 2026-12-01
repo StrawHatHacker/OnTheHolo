@@ -1,11 +1,11 @@
-import { CError, createCookieSettings } from '$lib/utils';
+import { CError, createCookieSettings } from '#lib/utils.ts';
 import { error, json } from '@sveltejs/kit';
-import { isValidEmail } from '$lib/server/utils';
-import { COOKIE_MAP, USER_STATUS } from '$lib/constants';
-import { Auth } from '$lib/server/auth';
-import { SessionQueries, UserQueries } from '$lib/server/db/queries';
-import { ERROR_MAP } from '$lib/errors';
-import { isRateLimited } from '$lib/server/ratelimits';
+import { isValidEmail } from '#lib/server/utils.ts';
+import { COOKIE_MAP, USER_STATUS } from '#lib/constants.ts';
+import { Auth } from '#lib/server/auth.ts';
+import { SessionQueries, UserQueries } from '#lib/server/db/queries.ts';
+import { ERROR_MAP } from '#lib/errors.ts';
+import { isRateLimited } from '#lib/server/ratelimits.ts';
 
 const validatePostBody = (body: any) => {
 	if (!body.email || !(typeof body.email === 'string') || !isValidEmail(body.email))
@@ -21,7 +21,7 @@ const validatePostBody = (body: any) => {
 export const POST = async ({ request, cookies, getClientAddress }) => {
 	try {
 		isRateLimited(Auth.getClientIp(request, getClientAddress), 'auth');
-		
+
 		const body = validatePostBody(await request.json());
 
 		const [user] = await UserQueries.getUserByEmail(body.email);
@@ -42,7 +42,7 @@ export const POST = async ({ request, cookies, getClientAddress }) => {
 
 		await SessionQueries.createSession(user.id, token);
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		console.log(e);
 		if (e instanceof CError) throw error(e.status, e.message);

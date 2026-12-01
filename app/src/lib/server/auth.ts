@@ -1,13 +1,13 @@
-import type { PasetoSignPayload, PasetoVerifiedPayload } from '$lib/types';
-import { SECRET_PASETO_KEY } from '$env/static/private';
-import { PUBLIC_PASETO_KEY } from '$env/static/public';
+import type { PasetoSignPayload, PasetoVerifiedPayload } from '#lib/types.ts';
+import { SECRET_PASETO_KEY } from '$app/env/private';
+import { PUBLIC_PASETO_KEY } from '$app/env/public';
 import crypto from 'node:crypto';
 import { V4 } from 'paseto';
 import type { Cookies } from '@sveltejs/kit';
-import { COOKIE_MAP, USER_PRIVILEGE_STATUS } from '$lib/constants';
-import { CError } from '$lib/utils';
-import { ERROR_MAP } from '$lib/errors';
-import { SessionQueries } from '$lib/server/db/queries';
+import { COOKIE_MAP, USER_PRIVILEGE_STATUS } from '#lib/constants.ts';
+import { CError } from '#lib/utils.ts';
+import { ERROR_MAP } from '#lib/errors.ts';
+import { SessionQueries } from '#lib/server/db/queries.ts';
 
 export class Auth {
 	static hashPassword = (password: string, salt: string) => {

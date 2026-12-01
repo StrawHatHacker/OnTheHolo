@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { Textarea } from '$lib/components/ui/textarea/index.js';
-	import { genericRequest, handleRequestError } from '$lib/utils.js';
-	import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
+	import { Textarea } from '#lib/components/ui/textarea/index.js';
+	import { genericRequest, handleRequestError } from '#lib/utils.js';
+	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';
 	import SendIcon from '@lucide/svelte/icons/send';
 	import Xcon from '@lucide/svelte/icons/x';
-	import { AppState, Store, Users } from '$lib/stores.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import { AppState, Store, Users } from '#lib/stores.svelte.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import type {
 		Message,
 		AddMessagePayload,
 		DeleteMessagePayload,
 		SessionWithUser,
 		EditMessagePayload,
-	} from '$lib/types';
+	} from '#lib/types.ts';
 	import ChatAreaMessage from './chat-area-message.svelte';
 	import { tick, untrack } from 'svelte';
 

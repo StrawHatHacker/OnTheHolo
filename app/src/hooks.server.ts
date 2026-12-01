@@ -1,15 +1,25 @@
-import { CHANNEL_TYPE, MEDIA_FOLDERS, USER_PRIVILEGE_STATUS, USER_STATUS } from '$lib/constants';
-import { Auth } from '$lib/server/auth';
-import { db } from '$lib/server/db';
-import { categoriesTable, channelsTable, usersTable } from '$lib/server/db/schema';
-import type { ServerInit } from '@sveltejs/kit';
+import type { ServerInit } from '@sveltejs/kit/hooks';
+
+import { CHANNEL_TYPE, MEDIA_FOLDERS, USER_PRIVILEGE_STATUS, USER_STATUS } from '#lib/constants.ts';
+
+import { Auth } from '#lib/server/auth.ts';
+import { db } from '#lib/server/db/index.ts';
+import { categoriesTable, channelsTable, usersTable } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_SALT, ADMIN_USERNAME, SECRET_PASETO_KEY } from '$env/static/private';
-import { PUBLIC_PASETO_KEY } from '$env/static/public';
-import { report } from '$lib/utils';
+
+import {
+	ADMIN_EMAIL,
+	ADMIN_PASSWORD,
+	ADMIN_SALT,
+	ADMIN_USERNAME,
+	SECRET_PASETO_KEY,
+} from '$app/env/private';
+
+import { PUBLIC_PASETO_KEY } from '$app/env/public';
+import { report } from '#lib/utils.ts';
 import { existsSync } from 'fs';
 import { mkdir } from 'fs/promises';
-import { ImageGen } from '$lib/server/utils';
+import { ImageGen } from '#lib/server/utils.ts';
 import { CronJob } from 'cron';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,8 +45,12 @@ export const init: ServerInit = async () => {
 		await db.select().from(usersTable).limit(1);
 		report.success('Database connection successful');
 	} catch (e) {
-		report.error('Database connection failed: ' + (e instanceof Error ? e.message : JSON.stringify(e)));
-		report.error('You probably forgot to start docker or sync the database with drizzle. Refer to README.md');
+		report.error(
+			'Database connection failed: ' + (e instanceof Error ? e.message : JSON.stringify(e))
+		);
+		report.error(
+			'You probably forgot to start docker or sync the database with drizzle. Refer to README.md'
+		);
 		process.exit(1);
 	}
 
@@ -66,12 +80,15 @@ export const init: ServerInit = async () => {
 
 	const categories = await db.select().from(categoriesTable).limit(1);
 	if (categories.length === 0) {
-		const cat = await db.insert(categoriesTable).values({
-			name: 'General',
-			order: 1,
-			created_at: new Date(),
-			updated_at: new Date(),
-		}).returning();
+		const cat = await db
+			.insert(categoriesTable)
+			.values({
+				name: 'General',
+				order: 1,
+				created_at: new Date(),
+				updated_at: new Date(),
+			})
+			.returning();
 		report.success('Default category created');
 
 		await db.insert(channelsTable).values({
@@ -90,7 +107,7 @@ export const init: ServerInit = async () => {
 			cleanupHangingImages();
 		},
 		null, // onComplete
-		true, // start
+		true // start
 	);
 
 	cleanupHangingImages();
@@ -110,7 +127,7 @@ const cleanupHangingImages = async () => {
 	await Promise.all(
 		hangingPfps.map((filename) =>
 			fs.promises.unlink(path.join(ImageGen.profileImagePath, filename))
-		),
+		)
 	);
 	await Promise.all(
 		hangingBanners.map((filename) =>

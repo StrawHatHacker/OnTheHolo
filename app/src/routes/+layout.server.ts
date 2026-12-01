@@ -1,7 +1,7 @@
 import type { LayoutServerLoad } from './$types';
-import { COOKIE_MAP } from '$lib/constants';
-import type { GlobalLocals } from '$lib/types';
-import { Auth } from '$lib/server/auth';
+import { COOKIE_MAP } from '#lib/constants.ts';
+import type { GlobalLocals } from '#lib/types.ts';
+import { Auth } from '#lib/server/auth.ts';
 
 export const load: LayoutServerLoad = async ({ cookies }) => {
 	const locals: GlobalLocals = { lastUser: null };

@@ -1,7 +1,28 @@
-import { CHANNEL_MESSAGES_PER_PAGE, USER_PRIVILEGE_STATUS, USER_STATUS } from '$lib/constants';
-import type { AddCategoryData, AddChannelData, AddMessageData, Category, CategoryFull, Channel, DeleteCategoryData, DeleteMessageData, EditCategoryData, EditChannelData, EditMessageData, Message, UserToEdit } from '$lib/types';
-import { db } from '$lib/server/db';
-import { categoriesTable, channelsTable, messagesTable, safeUserFields, sessionsTable, usersTable } from '$lib/server/db/schema';
+import { CHANNEL_MESSAGES_PER_PAGE, USER_PRIVILEGE_STATUS, USER_STATUS } from '#lib/constants.ts';
+import type {
+	AddCategoryData,
+	AddChannelData,
+	AddMessageData,
+	Category,
+	CategoryFull,
+	Channel,
+	DeleteCategoryData,
+	DeleteMessageData,
+	EditCategoryData,
+	EditChannelData,
+	EditMessageData,
+	Message,
+	UserToEdit,
+} from '#lib/types.ts';
+import { db } from '#lib/server/db/index.ts';
+import {
+	categoriesTable,
+	channelsTable,
+	messagesTable,
+	safeUserFields,
+	sessionsTable,
+	usersTable,
+} from '#lib/server/db/schema.ts';
 import { eq, and, sql, asc, getTableColumns, getColumns, lte, desc } from 'drizzle-orm';
 
 export class UserQueries {
@@ -43,10 +64,13 @@ export class UserQueries {
 	}
 
 	static async updateUser(user: Partial<UserToEdit>, userId: number) {
-		return (await db
-			.update(usersTable)
-			.set(user)
-			.where(eq(usersTable.id, userId)).returning(safeUserFields))?.[0];
+		return (
+			await db
+				.update(usersTable)
+				.set(user)
+				.where(eq(usersTable.id, userId))
+				.returning(safeUserFields)
+		)?.[0];
 	}
 
 	static async deleteAllUserMessages(userId: number) {
@@ -68,15 +92,11 @@ export class SessionQueries {
 	}
 
 	static async deleteSessionById(id: number) {
-		return await db
-			.delete(sessionsTable)
-			.where(eq(sessionsTable.id, id));
+		return await db.delete(sessionsTable).where(eq(sessionsTable.id, id));
 	}
 
 	static async deleteUserSessions(userId: number) {
-		return await db
-			.delete(sessionsTable)
-			.where(eq(sessionsTable.user_id, userId));
+		return await db.delete(sessionsTable).where(eq(sessionsTable.user_id, userId));
 	}
 
 	static async getSessionByToken(token?: string) {
@@ -92,7 +112,7 @@ export class SessionQueries {
 						},
 						user: {
 							...safeUserFields,
-							email: usersTable.email
+							email: usersTable.email,
 						},
 					})
 					.from(sessionsTable)
@@ -150,11 +170,7 @@ export class ChannelQueries {
 					lte(rankedMessages.rn, CHANNEL_MESSAGES_PER_PAGE)
 				)
 			)
-			.orderBy(
-				asc(categoriesTable.id),
-				asc(channelsTable.id),
-				asc(rankedMessages.created_at)
-			);
+			.orderBy(asc(categoriesTable.id), asc(channelsTable.id), asc(rankedMessages.created_at));
 
 		const categories = new Map<number, CategoryFull>();
 
@@ -174,9 +190,7 @@ export class ChannelQueries {
 				continue;
 			}
 
-			let channel = category.channels.find(
-				(channel) => channel.id === row.channel!.id
-			);
+			let channel = category.channels.find((channel) => channel.id === row.channel!.id);
 
 			if (!channel) {
 				channel = {
@@ -213,28 +227,44 @@ export class ChannelQueries {
 	static async addCategory(data: AddCategoryData): Promise<Category> {
 		const categoryCount = await db.$count(categoriesTable);
 
-		return (await db.insert(categoriesTable).values({
-			name: data.name,
-			order: categoryCount + 1,
-			created_at: new Date(),
-			updated_at: new Date(),
-		}).returning())?.[0];
+		return (
+			await db
+				.insert(categoriesTable)
+				.values({
+					name: data.name,
+					order: categoryCount + 1,
+					created_at: new Date(),
+					updated_at: new Date(),
+				})
+				.returning()
+		)?.[0];
 	}
 
 	static async editCategory(data: EditCategoryData): Promise<Category> {
-		return (await db.update(categoriesTable).set({
-			name: data.name,
-		}).where(eq(categoriesTable.id, data.categoryId)).returning())?.[0];
+		return (
+			await db
+				.update(categoriesTable)
+				.set({
+					name: data.name,
+				})
+				.where(eq(categoriesTable.id, data.categoryId))
+				.returning()
+		)?.[0];
 	}
 
 	static async deleteCategory(data: DeleteCategoryData) {
-		const categoryChannels = await db.select().from(channelsTable).where(eq(channelsTable.category_id, data.categoryId));
+		const categoryChannels = await db
+			.select()
+			.from(channelsTable)
+			.where(eq(channelsTable.category_id, data.categoryId));
 
 		for (const channel of categoryChannels) {
 			await this.deleteChannel(channel.id);
 		}
 
-		return (await db.delete(categoriesTable).where(eq(categoriesTable.id, data.categoryId)).returning())?.[0];
+		return (
+			await db.delete(categoriesTable).where(eq(categoriesTable.id, data.categoryId)).returning()
+		)?.[0];
 	}
 
 	static async getChannels() {
@@ -242,20 +272,31 @@ export class ChannelQueries {
 	}
 
 	static async addChannel(data: AddChannelData): Promise<Channel> {
-		return (await db.insert(channelsTable).values({
-			name: data.name,
-			type: data.channelType,
-			category_id: data.categoryId,
-			created_at: new Date(),
-			updated_at: new Date(),
-		}).returning())?.[0];
+		return (
+			await db
+				.insert(channelsTable)
+				.values({
+					name: data.name,
+					type: data.channelType,
+					category_id: data.categoryId,
+					created_at: new Date(),
+					updated_at: new Date(),
+				})
+				.returning()
+		)?.[0];
 	}
 
 	static async editChannel(data: EditChannelData): Promise<Channel> {
-		return (await db.update(channelsTable).set({
-			name: data.name,
-			updated_at: new Date(),
-		}).where(eq(channelsTable.id, data.channelId)).returning())?.[0];
+		return (
+			await db
+				.update(channelsTable)
+				.set({
+					name: data.name,
+					updated_at: new Date(),
+				})
+				.where(eq(channelsTable.id, data.channelId))
+				.returning()
+		)?.[0];
 	}
 
 	static async deleteChannel(channelId: number) {
@@ -270,58 +311,67 @@ export class ChannelQueries {
 
 export class MessageQueries {
 	static async getFullMessageById(channelId: number, messageId: number) {
-		return (await db
-			.select({
-				message: messagesTable,
-				channel: channelsTable,
-				category: categoriesTable,
-			})
-			.from(messagesTable)
-			.innerJoin(
-				channelsTable,
-				eq(messagesTable.channel_id, channelsTable.id)
-			).innerJoin(
-				categoriesTable,
-				eq(channelsTable.category_id, categoriesTable.id)
-			)
-			.where(
-				and(
-					eq(messagesTable.id, messageId),
-					eq(messagesTable.channel_id, channelId)
-				))
-			.limit(1))?.[0];
+		return (
+			await db
+				.select({
+					message: messagesTable,
+					channel: channelsTable,
+					category: categoriesTable,
+				})
+				.from(messagesTable)
+				.innerJoin(channelsTable, eq(messagesTable.channel_id, channelsTable.id))
+				.innerJoin(categoriesTable, eq(channelsTable.category_id, categoriesTable.id))
+				.where(and(eq(messagesTable.id, messageId), eq(messagesTable.channel_id, channelId)))
+				.limit(1)
+		)?.[0];
 	}
 
 	static async addMessage(data: AddMessageData): Promise<Message> {
-		return (await db.insert(messagesTable).values({
-			channel_id: data.channelId,
-			user_id: data.userId,
-			content: data.content,
-			reply_to_message_id: data.replyToMessageId,
-			edited: false,
-			created_at: new Date(),
-		}).returning())?.[0];
+		return (
+			await db
+				.insert(messagesTable)
+				.values({
+					channel_id: data.channelId,
+					user_id: data.userId,
+					content: data.content,
+					reply_to_message_id: data.replyToMessageId,
+					edited: false,
+					created_at: new Date(),
+				})
+				.returning()
+		)?.[0];
 	}
 
 	static async editMessage(data: EditMessageData) {
-		return (await db.update(messagesTable).set({
-			content: data.content,
-			edited: true,
-		}).where(and(
-			eq(messagesTable.id, data.messageId),
-			eq(messagesTable.channel_id, data.channelId),
-			eq(messagesTable.user_id, data.userId))
-		).returning())?.[0];
+		return (
+			await db
+				.update(messagesTable)
+				.set({
+					content: data.content,
+					edited: true,
+				})
+				.where(
+					and(
+						eq(messagesTable.id, data.messageId),
+						eq(messagesTable.channel_id, data.channelId),
+						eq(messagesTable.user_id, data.userId)
+					)
+				)
+				.returning()
+		)?.[0];
 	}
 
 	static async deleteMessage(data: DeleteMessageData) {
-		const result = await db.delete(messagesTable).where(
-			and(
-				eq(messagesTable.id, data.messageId),
-				eq(messagesTable.channel_id, data.channelId),
-				data.userId ? eq(messagesTable.user_id, data.userId) : undefined
+		const result = await db
+			.delete(messagesTable)
+			.where(
+				and(
+					eq(messagesTable.id, data.messageId),
+					eq(messagesTable.channel_id, data.channelId),
+					data.userId ? eq(messagesTable.user_id, data.userId) : undefined
+				)
 			)
-		).returning();
+			.returning();
 
 		return result[0];
 	}

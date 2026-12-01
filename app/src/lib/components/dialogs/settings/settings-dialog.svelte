@@ -1,22 +1,22 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import UserKeyIcon from '@lucide/svelte/icons/user-key';
 	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
 	import ImagePlayIcon from '@lucide/svelte/icons/image-play';
 	import LockIcon from '@lucide/svelte/icons/lock';
 	import ShieldCogCornerIcon from '@lucide/svelte/icons/shield-cog-corner';
-	import { AppState } from '$lib/stores.svelte';
-	import Button from '$lib/components/ui/button/button.svelte';
-	import { genericRequest, getMediaUrl, handleRequestError } from '$lib/utils';
-	import { Separator } from '$lib/components/ui/separator/index.js';
-	import type { SessionWithUser } from '$lib/types';
-	import { MEDIA_TYPE } from '$lib/constants';
+	import { AppState } from '#lib/stores.svelte.ts';
+	import Button from '#lib/components/ui/button/button.svelte';
+	import { genericRequest, getMediaUrl, handleRequestError } from '#lib/utils.ts';
+	import { Separator } from '#lib/components/ui/separator/index.js';
+	import type { SessionWithUser } from '#lib/types.ts';
+	import { MEDIA_TYPE } from '#lib/constants.ts';
 	import FaceSmileIcon from '@lucide/svelte/icons/face-slightly-smiling';
 	import SettingsAccount from './settings-account.svelte';
-	import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
+	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';
 	import LogOutIcon from '@lucide/svelte/icons/log-out';
 	import { invalidateAll } from '$app/navigation';
-	import { disconnectSSE } from '$lib/sseListeners';
+	import { disconnectSSE } from '#lib/sseListeners.ts';
 
 	let { session }: { session: SessionWithUser } = $props();
 

@@ -1,13 +1,13 @@
-import { CError } from '$lib/utils';
+import { CError } from '#lib/utils.ts';
 import { error, json } from '@sveltejs/kit';
-import { Auth } from '$lib/server/auth';
-import { UserQueries } from '$lib/server/db/queries';
-import { ERROR_MAP } from '$lib/errors';
-import { type USER_ACTIVITY_STATUS_VALUES, type USER_STATUS_VALUES } from '$lib/constants';
-import { validateUserPayload } from '$lib/server/validations.js';
-import type { SSEUser, UserToEdit } from '$lib/types';
-import { getAllSSEUsers, sendSSEToUsers } from '$lib/server/sse';
-import { isRateLimited } from '$lib/server/ratelimits';
+import { Auth } from '#lib/server/auth.ts';
+import { UserQueries } from '#lib/server/db/queries.ts';
+import { ERROR_MAP } from '#lib/errors.ts';
+import { type USER_ACTIVITY_STATUS_VALUES, type USER_STATUS_VALUES } from '#lib/constants.ts';
+import { validateUserPayload } from '#lib/server/validations.js';
+import type { SSEUser, UserToEdit } from '#lib/types.ts';
+import { getAllSSEUsers, sendSSEToUsers } from '#lib/server/sse.ts';
+import { isRateLimited } from '#lib/server/ratelimits.ts';
 
 const validatePutBody = (body: any) => {
 	const result = validateUserPayload(body);
@@ -23,7 +23,7 @@ const validatePutBody = (body: any) => {
 		profile_image: result.data.profile_image,
 		banner_image: result.data.banner_image || null,
 		updated_at: new Date(),
-	}
+	};
 
 	return data;
 };
@@ -36,14 +36,13 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 		const u = await UserQueries.updateUser(newUser, session.user.id);
 
 		sendSSEToUsers<SSEUser>(getAllSSEUsers(), 'user:edit', {
-			user: u
+			user: u,
 		});
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		console.log(e);
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);
 	}
 };
-

@@ -159,5 +159,5 @@ button {
 }
 
 .message-is-reply {
-	@apply pt-2 bg-primary/10 hover:bg-primary/20;
+	@apply bg-primary/10 pt-2 hover:bg-primary/20;
 }

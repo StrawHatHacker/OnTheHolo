@@ -1,12 +1,17 @@
-import { CError } from '$lib/utils';
+import { CError } from '#lib/utils.ts';
 import { error, json } from '@sveltejs/kit';
-import { Auth } from '$lib/server/auth';
-import { ChannelQueries } from '$lib/server/db/queries';
-import { ERROR_MAP } from '$lib/errors';
-import { CHANNEL_TYPE } from '$lib/constants.js';
-import type { DeleteChannelPayload, EditChannelPayload, AddChannelPayload, SSEChannel } from '$lib/types';
-import { getAllSSEUsers, sendSSEToUsers } from '$lib/server/sse';
-import { isRateLimited } from '$lib/server/ratelimits';
+import { Auth } from '#lib/server/auth.ts';
+import { ChannelQueries } from '#lib/server/db/queries.ts';
+import { ERROR_MAP } from '#lib/errors.ts';
+import { CHANNEL_TYPE } from '#lib/constants.js';
+import type {
+	DeleteChannelPayload,
+	EditChannelPayload,
+	AddChannelPayload,
+	SSEChannel,
+} from '#lib/types.ts';
+import { getAllSSEUsers, sendSSEToUsers } from '#lib/server/sse.ts';
+import { isRateLimited } from '#lib/server/ratelimits.ts';
 
 const validatePostBody = (body: any) => {
 	const categoryIdNum = Number(body.categoryId);
@@ -14,9 +19,12 @@ const validatePostBody = (body: any) => {
 
 	if (!body.name || !(typeof body.name === 'string') || body.name.length < 1)
 		throw new CError(400, ERROR_MAP.generalError);
-	if (Number.isNaN(categoryIdNum))
-		throw new CError(400, ERROR_MAP.categoryNotFound);
-	if (!body.channelType || Number.isNaN(channelTypeNum) || !Object.values(CHANNEL_TYPE).includes(channelTypeNum as any))
+	if (Number.isNaN(categoryIdNum)) throw new CError(400, ERROR_MAP.categoryNotFound);
+	if (
+		!body.channelType ||
+		Number.isNaN(channelTypeNum) ||
+		!Object.values(CHANNEL_TYPE).includes(channelTypeNum as any)
+	)
 		throw new CError(400, ERROR_MAP.invalidChannelType);
 
 	const d: AddChannelPayload = {
@@ -31,7 +39,7 @@ export const POST = async ({ request, cookies, getClientAddress }) => {
 	try {
 		isRateLimited(Auth.getClientIp(request, getClientAddress), 'normal');
 		await Auth.verifySession(cookies, true);
-		
+
 		const body = validatePostBody(await request.json());
 
 		const channel = await ChannelQueries.addChannel({
@@ -42,10 +50,10 @@ export const POST = async ({ request, cookies, getClientAddress }) => {
 
 		sendSSEToUsers<SSEChannel>(getAllSSEUsers(), 'channel:create', {
 			categoryId: body.categoryId,
-			channel
+			channel,
 		});
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);
@@ -57,8 +65,7 @@ const validatePutBody = (body: any) => {
 
 	if (!body.name || !(typeof body.name === 'string') || body.name.length < 1)
 		throw new CError(400, ERROR_MAP.generalError);
-	if (Number.isNaN(channelId))
-		throw new CError(400, ERROR_MAP.channelNotFound);
+	if (Number.isNaN(channelId)) throw new CError(400, ERROR_MAP.channelNotFound);
 
 	const d: EditChannelPayload = {
 		name: body.name,
@@ -66,7 +73,7 @@ const validatePutBody = (body: any) => {
 	};
 
 	return d;
-}
+};
 export const PUT = async ({ request, cookies, getClientAddress }) => {
 	try {
 		isRateLimited(Auth.getClientIp(request, getClientAddress), 'normal');
@@ -79,15 +86,15 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 
 		const channel = await ChannelQueries.editChannel({
 			channelId: body.channelId,
-			name: body.name
+			name: body.name,
 		});
 
 		sendSSEToUsers<SSEChannel>(getAllSSEUsers(), 'channel:edit', {
 			categoryId: category.id,
-			channel
+			channel,
 		});
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);
@@ -97,15 +104,14 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 const validateDeleteBody = (body: any) => {
 	const channelId = Number(body.channelId);
 
-	if (Number.isNaN(channelId))
-		throw new CError(400, ERROR_MAP.channelNotFound);
+	if (Number.isNaN(channelId)) throw new CError(400, ERROR_MAP.channelNotFound);
 
 	const d: DeleteChannelPayload = {
 		channelId: channelId,
 	};
 
 	return d;
-}
+};
 export const DELETE = async ({ request, cookies, getClientAddress }) => {
 	try {
 		isRateLimited(Auth.getClientIp(request, getClientAddress), 'normal');
@@ -119,10 +125,10 @@ export const DELETE = async ({ request, cookies, getClientAddress }) => {
 
 		sendSSEToUsers<SSEChannel>(getAllSSEUsers(), 'channel:delete', {
 			categoryId: category.id,
-			channel: channel
+			channel: channel,
 		});
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		console.log(e);
 		if (e instanceof CError) throw error(e.status, e.message);

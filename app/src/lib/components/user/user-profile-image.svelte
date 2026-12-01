@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { MEDIA_TYPE } from '$lib/constants';
-	import type { User } from '$lib/types';
-	import { getMediaUrl, getUserActivityColor } from '$lib/utils';
+	import { MEDIA_TYPE } from '#lib/constants.ts';
+	import type { User } from '#lib/types.ts';
+	import { getMediaUrl, getUserActivityColor } from '#lib/utils.ts';
 
 	let { user, sizeClass = 8 }: { user: User; sizeClass?: number } = $props();
 </script>

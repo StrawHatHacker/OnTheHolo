@@ -1,13 +1,18 @@
-import { CError } from '$lib/utils';
+import { CError } from '#lib/utils.ts';
 import { error, json } from '@sveltejs/kit';
-import { Auth } from '$lib/server/auth';
-import { ChannelQueries, MessageQueries } from '$lib/server/db/queries';
-import { ERROR_MAP } from '$lib/errors';
-import type { AddMessagePayload, DeleteMessagePayload, EditMessagePayload, SSEMessage } from '$lib/types';
-import { getAllSSEUsers, sendSSEToUsers, } from '$lib/server/sse';
-import { SETTINGS } from '$lib/settings.js';
-import { isRateLimited } from '$lib/server/ratelimits';
-import { USER_PRIVILEGE_STATUS } from '$lib/constants';
+import { Auth } from '#lib/server/auth.ts';
+import { ChannelQueries, MessageQueries } from '#lib/server/db/queries.ts';
+import { ERROR_MAP } from '#lib/errors.ts';
+import type {
+	AddMessagePayload,
+	DeleteMessagePayload,
+	EditMessagePayload,
+	SSEMessage,
+} from '#lib/types.ts';
+import { getAllSSEUsers, sendSSEToUsers } from '#lib/server/sse.ts';
+import { SETTINGS } from '#lib/settings.js';
+import { isRateLimited } from '#lib/server/ratelimits.ts';
+import { USER_PRIVILEGE_STATUS } from '#lib/constants.ts';
 
 export const GET = async ({ request, url, cookies, getClientAddress }) => {
 	try {
@@ -28,7 +33,7 @@ export const GET = async ({ request, url, cookies, getClientAddress }) => {
 
 		const { messages, hasMore } = await ChannelQueries.getChannelMessages(channelId, page);
 
-		return json({ messages, hasMore });
+		return Response.json({ messages, hasMore });
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);
@@ -40,7 +45,12 @@ const validatePostBody = (body: any) => {
 
 	if (!body.channelId || Number.isNaN(channelIdNum))
 		throw new CError(400, ERROR_MAP.channelNotFound);
-	if (!body.content || !(typeof body.content === 'string') || body.content.length < 1 || body.content.length > SETTINGS.PUBLIC_MAX_MESSAGE_LENGTH)
+	if (
+		!body.content ||
+		!(typeof body.content === 'string') ||
+		body.content.length < 1 ||
+		body.content.length > SETTINGS.PUBLIC_MAX_MESSAGE_LENGTH
+	)
 		throw new CError(400, ERROR_MAP.messageLengthFailure);
 	if (!!body.replyToMessageId) {
 		if (Number.isNaN(Number(body.replyToMessageId))) {
@@ -51,7 +61,7 @@ const validatePostBody = (body: any) => {
 	const data: AddMessagePayload = {
 		channelId: channelIdNum,
 		content: body.content,
-		replyToMessageId: body.replyToMessageId ?? null
+		replyToMessageId: body.replyToMessageId ?? null,
 	};
 
 	return data;
@@ -66,14 +76,14 @@ export const POST = async ({ request, cookies, getClientAddress }) => {
 			channelId: data.channelId,
 			content: data.content,
 			userId: session.user.id,
-			replyToMessageId: data.replyToMessageId
+			replyToMessageId: data.replyToMessageId,
 		});
 
 		sendSSEToUsers<SSEMessage>(getAllSSEUsers(), 'message:create', {
-			message: msg
+			message: msg,
 		});
 
-		return json(msg);
+		return Response.json(msg);
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);
@@ -84,17 +94,20 @@ const validatePutBody = (body: any) => {
 	const messageIdNum = Number(body.messageId);
 	const channelIdNum = Number(body.channelId);
 
-	if (Number.isNaN(channelIdNum))
-		throw new CError(400, ERROR_MAP.channelNotFound);
-	if (Number.isNaN(messageIdNum))
-		throw new CError(400, ERROR_MAP.channelNotFound);
-	if (!body.content || !(typeof body.content === 'string') || body.content.length < 1 || body.content.length > SETTINGS.PUBLIC_MAX_MESSAGE_LENGTH)
+	if (Number.isNaN(channelIdNum)) throw new CError(400, ERROR_MAP.channelNotFound);
+	if (Number.isNaN(messageIdNum)) throw new CError(400, ERROR_MAP.channelNotFound);
+	if (
+		!body.content ||
+		!(typeof body.content === 'string') ||
+		body.content.length < 1 ||
+		body.content.length > SETTINGS.PUBLIC_MAX_MESSAGE_LENGTH
+	)
 		throw new CError(400, ERROR_MAP.messageLengthFailure);
 
 	const data: EditMessagePayload = {
 		channelId: channelIdNum,
 		messageId: messageIdNum,
-		content: body.content
+		content: body.content,
 	};
 
 	return data;
@@ -106,8 +119,7 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 		const data = validatePutBody(await request.json());
 
 		const messageFull = await MessageQueries.getFullMessageById(data.channelId, data.messageId);
-		if (!messageFull)
-			throw new CError(400, ERROR_MAP.messageNotFound);
+		if (!messageFull) throw new CError(400, ERROR_MAP.messageNotFound);
 		if (messageFull.message.user_id !== session.user.id)
 			throw new CError(400, ERROR_MAP.generalError);
 
@@ -115,29 +127,26 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 			messageId: messageFull.message.id,
 			channelId: messageFull.message.channel_id,
 			userId: session.user.id,
-			content: data.content
+			content: data.content,
 		});
 
 		sendSSEToUsers<SSEMessage>(getAllSSEUsers(), 'message:edit', {
-			message: editedMessage
+			message: editedMessage,
 		});
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);
 	}
 };
 
-
 const validateDeleteBody = (body: any) => {
 	const channelIdNum = Number(body.channelId);
 	const messageIdNum = Number(body.messageId);
 
-	if (Number.isNaN(channelIdNum))
-		throw new CError(400, ERROR_MAP.channelNotFound);
-	if (Number.isNaN(messageIdNum))
-		throw new CError(400, ERROR_MAP.messageNotFound);
+	if (Number.isNaN(channelIdNum)) throw new CError(400, ERROR_MAP.channelNotFound);
+	if (Number.isNaN(messageIdNum)) throw new CError(400, ERROR_MAP.messageNotFound);
 
 	const data: DeleteMessagePayload = {
 		channelId: channelIdNum,
@@ -153,9 +162,11 @@ export const DELETE = async ({ request, cookies, getClientAddress }) => {
 		const data = validateDeleteBody(await request.json());
 
 		const messageFull = await MessageQueries.getFullMessageById(data.channelId, data.messageId);
-		if (!messageFull)
-			throw new CError(400, ERROR_MAP.messageNotFound);
-		if (messageFull.message.user_id !== session.user.id && session.user.privilege_status !== USER_PRIVILEGE_STATUS.ADMIN)
+		if (!messageFull) throw new CError(400, ERROR_MAP.messageNotFound);
+		if (
+			messageFull.message.user_id !== session.user.id &&
+			session.user.privilege_status !== USER_PRIVILEGE_STATUS.ADMIN
+		)
 			throw new CError(400, ERROR_MAP.generalError);
 
 		await MessageQueries.deleteMessage({
@@ -165,10 +176,10 @@ export const DELETE = async ({ request, cookies, getClientAddress }) => {
 		});
 
 		sendSSEToUsers<SSEMessage>(getAllSSEUsers(), 'message:delete', {
-			message: messageFull.message
+			message: messageFull.message,
 		});
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);

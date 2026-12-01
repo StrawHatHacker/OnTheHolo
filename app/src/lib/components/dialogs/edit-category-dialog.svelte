@@ -1,13 +1,13 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import ListPlusIcon from '@lucide/svelte/icons/list-plus';
-	import { AppState } from '$lib/stores.svelte';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
+	import { AppState } from '#lib/stores.svelte.ts';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
 	import Button from '../ui/button/button.svelte';
-	import { AppHelper, CError, genericRequest, handleRequestError } from '$lib/utils';
-	import type { CategoryFull, EditCategoryPayload } from '$lib/types';
-	import { ERROR_MAP } from '$lib/errors';
+	import { AppHelper, CError, genericRequest, handleRequestError } from '#lib/utils.ts';
+	import type { CategoryFull, EditCategoryPayload } from '#lib/types.ts';
+	import { ERROR_MAP } from '#lib/errors.ts';
 	import { toast } from 'svelte-sonner';
 	import { untrack } from 'svelte';
 

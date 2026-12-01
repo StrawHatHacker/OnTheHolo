@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { FieldGroup, Field, FieldDescription, Label } from '$lib/components/ui/field/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { cn, genericRequest, handleRequestError, type WithElementRef } from '$lib/utils.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { FieldGroup, Field, FieldDescription, Label } from '#lib/components/ui/field/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { cn, genericRequest, handleRequestError, type WithElementRef } from '#lib/utils.js';
 	import { toast } from 'svelte-sonner';
 	import type { HTMLAttributes } from 'svelte/elements';
 

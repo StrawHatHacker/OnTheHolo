@@ -1,10 +1,10 @@
-import { CError, createCookieSettings } from '$lib/utils';
+import { CError, createCookieSettings } from '#lib/utils.ts';
 import { error, json } from '@sveltejs/kit';
-import { COOKIE_MAP } from '$lib/constants';
-import { Auth } from '$lib/server/auth';
-import { SessionQueries } from '$lib/server/db/queries';
-import { ERROR_MAP } from '$lib/errors';
-import { isRateLimited } from '$lib/server/ratelimits';
+import { COOKIE_MAP } from '#lib/constants.ts';
+import { Auth } from '#lib/server/auth.ts';
+import { SessionQueries } from '#lib/server/db/queries.ts';
+import { ERROR_MAP } from '#lib/errors.ts';
+import { isRateLimited } from '#lib/server/ratelimits.ts';
 
 export const GET = async ({ cookies, request, getClientAddress }) => {
 	try {
@@ -29,7 +29,7 @@ export const GET = async ({ cookies, request, getClientAddress }) => {
 		await SessionQueries.deleteSessionById(session.session.id);
 		await SessionQueries.createSession(session.user.id, token);
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);

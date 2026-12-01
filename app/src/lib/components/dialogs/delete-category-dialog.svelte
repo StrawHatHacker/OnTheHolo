@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
-	import { AppState } from '$lib/stores.svelte';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
+	import { AppState } from '#lib/stores.svelte.ts';
 	import ListPlusIcon from '@lucide/svelte/icons/list-plus';
 	import Button from '../ui/button/button.svelte';
-	import { AppHelper, CError, genericRequest, handleRequestError } from '$lib/utils';
-	import type { CategoryFull, DeleteCategoryPayload } from '$lib/types';
-	import { ERROR_MAP } from '$lib/errors';
+	import { AppHelper, CError, genericRequest, handleRequestError } from '#lib/utils.ts';
+	import type { CategoryFull, DeleteCategoryPayload } from '#lib/types.ts';
+	import { ERROR_MAP } from '#lib/errors.ts';
 	import { toast } from 'svelte-sonner';
 	import { untrack } from 'svelte';
 

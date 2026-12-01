@@ -1,15 +1,15 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
-	import { AppState } from '$lib/stores.svelte';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
+	import { AppState } from '#lib/stores.svelte.ts';
 	import SquarePenIcon from '@lucide/svelte/icons/square-pen';
 	import UploadIcon from '@lucide/svelte/icons/upload';
 	import Undo2Icon from '@lucide/svelte/icons/undo-2';
 	import Trash2Icon from '@lucide/svelte/icons/trash-2';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import Button from '$lib/components/ui/button/button.svelte';
-	import * as Select from '$lib/components/ui/select/index.js';
-	import { Textarea } from '$lib/components/ui/textarea/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import Button from '#lib/components/ui/button/button.svelte';
+	import * as Select from '#lib/components/ui/select/index.js';
+	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import {
 		AppHelper,
 		CError,
@@ -18,13 +18,13 @@
 		getMediaUrl,
 		getUserActivityColor,
 		handleRequestError,
-	} from '$lib/utils';
-	import type { MediaUploadResponse, SessionWithUser, User } from '$lib/types';
-	import { ERROR_MAP } from '$lib/errors';
+	} from '#lib/utils.ts';
+	import type { MediaUploadResponse, SessionWithUser, User } from '#lib/types.ts';
+	import { ERROR_MAP } from '#lib/errors.ts';
 	import { toast } from 'svelte-sonner';
 	import { untrack } from 'svelte';
-	import { MEDIA_TYPE, USER_ACTIVITY_STATUS } from '$lib/constants';
-	import { SETTINGS } from '$lib/settings';
+	import { MEDIA_TYPE, USER_ACTIVITY_STATUS } from '#lib/constants.ts';
+	import { SETTINGS } from '#lib/settings.ts';
 
 	let { session }: { session: SessionWithUser } = $props();
 
@@ -196,7 +196,11 @@
 									<Undo2Icon />
 								</Button>
 
-								<img src={URL.createObjectURL(newBanner[0])} alt="" class="h-full w-full object-cover" />
+								<img
+									src={URL.createObjectURL(newBanner[0])}
+									alt=""
+									class="h-full w-full object-cover"
+								/>
 							{:else if clonedUser && clonedUser.banner_image}
 								<Button
 									size="icon-sm"

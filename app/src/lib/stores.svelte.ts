@@ -1,6 +1,6 @@
 // USE CLIENT-SIDE ONLY
 
-import type { ChannelTypeValues } from '$lib/constants';
+import type { ChannelTypeValues } from '#lib/constants.ts';
 import type { CategoryFull, Channel, ChannelWithMessages, Message, User } from './types';
 
 let UsersC = $state<User[]>([]);
@@ -23,7 +23,7 @@ export const Users = {
 	},
 	getAll(): User[] {
 		return UsersC;
-	}
+	},
 };
 
 const CategoryC = $state<CategoryFull[]>([]);
@@ -49,7 +49,7 @@ export const Store = {
 					channel.messages = channel.messages.filter((m) => m.user_id !== id);
 				}
 			}
-		}
+		},
 	},
 	categories: {
 		set(categories: CategoryFull[]) {
@@ -67,9 +67,7 @@ export const Store = {
 		},
 		add(category: CategoryFull) {
 			// New categories don't have channels
-			CategoryC.push(
-				category
-			);
+			CategoryC.push(category);
 		},
 		replace(category: CategoryFull) {
 			const cat = CategoryC.find((c) => c.id === category.id);
@@ -98,9 +96,7 @@ export const Store = {
 	},
 
 	channels: {
-		find(
-			callback: (channel: ChannelWithMessages) => boolean
-		) {
+		find(callback: (channel: ChannelWithMessages) => boolean) {
 			for (const category of CategoryC) {
 				const channel = category.channels.find(callback);
 				if (channel) return channel;
@@ -132,9 +128,7 @@ export const Store = {
 			return CategoryC.at(0)?.channels.at(0) ?? null;
 		},
 		getCurrent() {
-			return this.find(
-				channel => channel.id === AppState.currentChannelId
-			);
+			return this.find((channel) => channel.id === AppState.currentChannelId);
 		},
 		prependMessages(channelId: number, messages: Message[]) {
 			const channel = this.findById(channelId);
@@ -176,9 +170,8 @@ export const Store = {
 			const index = channel.messages.findIndex((m) => m.id === messageId);
 			if (index === -1) return;
 			channel.messages.splice(index, 1);
-		}
-	}
-
+		},
+	},
 };
 
 export const AppState = $state({
@@ -209,6 +202,5 @@ export const AppState = $state({
 	channelToDelete: null as ChannelWithMessages | null,
 
 	// Other dialogs
-	isSettingsDialogOpen: false
+	isSettingsDialogOpen: false,
 });
-

@@ -1,15 +1,15 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
-	import { CHANNEL_TYPE } from '$lib/constants';
-	import { AppState } from '$lib/stores.svelte';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
+	import { CHANNEL_TYPE } from '#lib/constants.ts';
+	import { AppState } from '#lib/stores.svelte.ts';
 	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
 	import Volume2Icon from '@lucide/svelte/icons/volume-2';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
 	import Button from '../ui/button/button.svelte';
-	import { AppHelper, CError, genericRequest, handleRequestError } from '$lib/utils';
-	import type { AddChannelPayload } from '$lib/types';
-	import { ERROR_MAP } from '$lib/errors';
+	import { AppHelper, CError, genericRequest, handleRequestError } from '#lib/utils.ts';
+	import type { AddChannelPayload } from '#lib/types.ts';
+	import { ERROR_MAP } from '#lib/errors.ts';
 	import { toast } from 'svelte-sonner';
 
 	// State
@@ -67,7 +67,7 @@
 
 	const resetForm = () => {
 		newChannelName = '';
-	}
+	};
 </script>
 
 <Dialog.Root bind:open={AppState.isAddChannelDialogOpen}>

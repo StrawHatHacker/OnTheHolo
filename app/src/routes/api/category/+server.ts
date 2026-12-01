@@ -1,11 +1,17 @@
-import { CError } from '$lib/utils';
+import { CError } from '#lib/utils.ts';
 import { error, json } from '@sveltejs/kit';
-import { Auth } from '$lib/server/auth';
-import { ChannelQueries } from '$lib/server/db/queries';
-import { ERROR_MAP } from '$lib/errors';
-import type { Category, CategoryFull, EditCategoryPayload, AddChannelPayload, DeleteCategoryPayload } from '$lib/types';
-import { getAllSSEUsers, sendSSEToUsers } from '$lib/server/sse';
-import { isRateLimited } from '$lib/server/ratelimits';
+import { Auth } from '#lib/server/auth.ts';
+import { ChannelQueries } from '#lib/server/db/queries.ts';
+import { ERROR_MAP } from '#lib/errors.ts';
+import type {
+	Category,
+	CategoryFull,
+	EditCategoryPayload,
+	AddChannelPayload,
+	DeleteCategoryPayload,
+} from '#lib/types.ts';
+import { getAllSSEUsers, sendSSEToUsers } from '#lib/server/sse.ts';
+import { isRateLimited } from '#lib/server/ratelimits.ts';
 
 const validatePostBody = (body: any) => {
 	if (!body.name || !(typeof body.name === 'string') || body.name.length < 1)
@@ -32,7 +38,7 @@ export const POST = async ({ request, cookies, getClientAddress }) => {
 
 		sendSSEToUsers<Category>(getAllSSEUsers(), 'category:create', category);
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);
@@ -44,8 +50,7 @@ const validatePutBody = (body: any) => {
 
 	if (!body.name || !(typeof body.name === 'string') || body.name.length < 1)
 		throw new CError(400, ERROR_MAP.generalError);
-	if (Number.isNaN(categoryId))
-		throw new CError(400, ERROR_MAP.categoryNotFound);
+	if (Number.isNaN(categoryId)) throw new CError(400, ERROR_MAP.categoryNotFound);
 
 	const data: EditCategoryPayload = {
 		categoryId: categoryId,
@@ -68,7 +73,7 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 
 		sendSSEToUsers<Category>(getAllSSEUsers(), 'category:edit', category);
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);
@@ -78,8 +83,7 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 const validateDeleteBody = (body: any) => {
 	let categoryId = Number(body.categoryId);
 
-	if (Number.isNaN(categoryId))
-		throw new CError(400, ERROR_MAP.categoryNotFound);
+	if (Number.isNaN(categoryId)) throw new CError(400, ERROR_MAP.categoryNotFound);
 
 	const data: DeleteCategoryPayload = {
 		categoryId: categoryId,
@@ -100,7 +104,7 @@ export const DELETE = async ({ request, cookies, getClientAddress }) => {
 
 		sendSSEToUsers<Category>(getAllSSEUsers(), 'category:delete', category);
 
-		return json({});
+		return Response.json({});
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);

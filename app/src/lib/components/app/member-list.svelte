@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Users } from '$lib/stores.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import UserProfileCmenu from '$lib/components/menus/user-profile-cmenu.svelte';
-	import type { SessionWithUser } from '$lib/types';
+	import { Users } from '#lib/stores.svelte.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import UserProfileCmenu from '#lib/components/menus/user-profile-cmenu.svelte';
+	import type { SessionWithUser } from '#lib/types.ts';
 	import UserProfileImage from '../user/user-profile-image.svelte';
 
 	let { session }: { session: SessionWithUser } = $props();

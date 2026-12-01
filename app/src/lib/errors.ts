@@ -1,11 +1,10 @@
-import { SETTINGS } from "./settings";
+import { SETTINGS } from './settings';
 
 export const ERROR_MAP = {
 	generalError: 'Something went wrong. Try again later',
 	invalidSession: 'Invalid session. Please log in again',
 	invalidEmail: 'Please enter a valid email address',
-	invalidPassword:
-		'Password must be between 16 and 128 characters',
+	invalidPassword: 'Password must be between 16 and 128 characters',
 	invalidUsername: 'Username must be at least 3 characters',
 	invalidChannelType: 'Invalid channel type',
 	channelNotFound: 'Channel not found',

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import ListPlusIcon from '@lucide/svelte/icons/list-plus';
-	import { AppState } from '$lib/stores.svelte';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
+	import { AppState } from '#lib/stores.svelte.ts';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
 	import Button from '../ui/button/button.svelte';
-	import { AppHelper, genericRequest, handleRequestError } from '$lib/utils';
-	import type { AddCategoryPayload } from '$lib/types';
+	import { AppHelper, genericRequest, handleRequestError } from '#lib/utils.ts';
+	import type { AddCategoryPayload } from '#lib/types.ts';
 	import { toast } from 'svelte-sonner';
 
 	// State
@@ -42,7 +42,7 @@
 
 	const resetForm = () => {
 		newCategoryName = '';
-	}
+	};
 </script>
 
 <Dialog.Root bind:open={AppState.isAddCategoryDialogOpen}>

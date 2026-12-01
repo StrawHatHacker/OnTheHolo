@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import { ENTITY_PREFIX, MEDIA_TYPE, USER_PRIVILEGE_STATUS, USER_STATUS } from '$lib/constants';
-	import { SETTINGS } from '$lib/settings';
-	import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { ENTITY_PREFIX, MEDIA_TYPE, USER_PRIVILEGE_STATUS, USER_STATUS } from '#lib/constants.ts';
+	import { SETTINGS } from '#lib/settings.ts';
+	import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
 	import TrashIcon from '@lucide/svelte/icons/trash';
 	import MessageSquareReplyIcon from '@lucide/svelte/icons/message-square-reply';
 	import AtSignIcon from '@lucide/svelte/icons/at-sign';
 	import SquarePenIcon from '@lucide/svelte/icons/square-pen';
-	import type { Message, SessionWithUser } from '$lib/types';
-	import { DateHelper, getMediaUrl } from '$lib/utils.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Users } from '$lib/stores.svelte';
-	import { Textarea } from '$lib/components/ui/textarea/index.js';
+	import type { Message, SessionWithUser } from '#lib/types.ts';
+	import { DateHelper, getMediaUrl } from '#lib/utils.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Users } from '#lib/stores.svelte.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import SendIcon from '@lucide/svelte/icons/send';
-	import * as ContextMenu from '$lib/components/ui/context-menu/index.js';
-	import UserProfileCmenu from '$lib/components/menus/user-profile-cmenu.svelte';
+	import * as ContextMenu from '#lib/components/ui/context-menu/index.js';
+	import UserProfileCmenu from '#lib/components/menus/user-profile-cmenu.svelte';
 	import { tick, untrack } from 'svelte';
 
 	let {

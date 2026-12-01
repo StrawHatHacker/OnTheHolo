@@ -8,20 +8,20 @@
 	import ListPlusIcon from '@lucide/svelte/icons/list-plus';
 	import TrashIcon from '@lucide/svelte/icons/trash';
 	import FingerprintPatternIcon from '@lucide/svelte/icons/fingerprint-pattern';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
-	import { AppState, Store } from '$lib/stores.svelte';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-	import * as ContextMenu from '$lib/components/ui/context-menu/index.js';
-	import { AppHelper, getMediaUrl } from '$lib/utils';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';
+	import { AppState, Store } from '#lib/stores.svelte.ts';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+	import * as ContextMenu from '#lib/components/ui/context-menu/index.js';
+	import { AppHelper, getMediaUrl } from '#lib/utils.ts';
 	import {
 		CHANNEL_TYPE,
 		ENTITY_PREFIX,
 		MEDIA_TYPE,
 		USER_PRIVILEGE_STATUS,
-	} from '$lib/constants';
-	import type { SessionWithUser } from '$lib/types';
-	import UserProfileCmenu from '$lib/components/menus/user-profile-cmenu.svelte';
+	} from '#lib/constants.ts';
+	import type { SessionWithUser } from '#lib/types.ts';
+	import UserProfileCmenu from '#lib/components/menus/user-profile-cmenu.svelte';
 
 	let {
 		selectChannel,
@@ -95,9 +95,13 @@
 
 							<DropdownMenu.Root>
 								<DropdownMenu.Trigger class="m-0! p-0!">
-									<Button size="icon-xs" variant="outline" class="hidden {session?.user.privilege_status === USER_PRIVILEGE_STATUS.ADMIN
+									<Button
+										size="icon-xs"
+										variant="outline"
+										class="hidden {session?.user.privilege_status === USER_PRIVILEGE_STATUS.ADMIN
 											? 'group-hover:flex'
-											: ''}">
+											: ''}"
+									>
 										<PlusIcon />
 									</Button>
 								</DropdownMenu.Trigger>

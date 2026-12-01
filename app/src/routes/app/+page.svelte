@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { Store, AppState, Users } from '$lib/stores.svelte';
-	import { genericRequest, handleRequestError } from '$lib/utils.js';
+	import { Store, AppState, Users } from '#lib/stores.svelte.ts';
+	import { genericRequest, handleRequestError } from '#lib/utils.js';
 	import { fade } from 'svelte/transition';
-	import PageLoading from '$lib/components/app/page-loading.svelte';
-	import TopBar from '$lib/components/app/top-bar.svelte';
-	import ServerNav from '$lib/components/app/server-nav.svelte';
-	import ChatArea from '$lib/components/app/chatArea/chat-area.svelte';
-	import MemberList from '$lib/components/app/member-list.svelte';
-	import type { InitialServerData } from '$lib/types.js';
-	import { connectSSE, disconnectSSE } from '$lib/sseListeners.js';
+	import PageLoading from '#lib/components/app/page-loading.svelte';
+	import TopBar from '#lib/components/app/top-bar.svelte';
+	import ServerNav from '#lib/components/app/server-nav.svelte';
+	import ChatArea from '#lib/components/app/chatArea/chat-area.svelte';
+	import MemberList from '#lib/components/app/member-list.svelte';
+	import type { InitialServerData } from '#lib/types.js';
+	import { connectSSE, disconnectSSE } from '#lib/sseListeners.js';
 
 	let { data } = $props();
 

@@ -1,158 +1,164 @@
-import { AppState, Store } from "$lib/stores.svelte";
-import type { Category, CategoryFull, ChannelWithMessages, SSEChannel, SSEMessage, SSEUser, SSEUserDeleted } from "$lib/types";
-import { tick } from "svelte";
+import { AppState, Store } from '#lib/stores.svelte.ts';
+import type {
+	Category,
+	CategoryFull,
+	ChannelWithMessages,
+	SSEChannel,
+	SSEMessage,
+	SSEUser,
+	SSEUserDeleted,
+} from '#lib/types.ts';
+import { tick } from 'svelte';
 
 let source: EventSource | null = null;
 
 export const connectSSE = () => {
-  disconnectSSE(); // never hold two connections
-  source = new EventSource('/api/events');
-  registerSSEListeners();
+	disconnectSSE(); // never hold two connections
+	source = new EventSource('/api/events');
+	registerSSEListeners();
 };
 
 export const disconnectSSE = () => {
-  source?.close();
-  source = null;
+	source?.close();
+	source = null;
 };
 
 const registerSSEListeners = () => {
-  if (!source) return;
+	if (!source) return;
 
-  // ------ USERS ------
+	// ------ USERS ------
 
-  source.addEventListener('user:edit', (event: MessageEvent) => {
-    console.info('Received SSE: user:edit');
-    const data = JSON.parse(event.data) as SSEUser;
+	source.addEventListener('user:edit', (event: MessageEvent) => {
+		console.info('Received SSE: user:edit');
+		const data = JSON.parse(event.data) as SSEUser;
 
-    Store.users.edit(data.user);
-  });
+		Store.users.edit(data.user);
+	});
 
-  source.addEventListener('user:delete', (event: MessageEvent) => {
-    console.info('Received SSE: user:delete');
-    const data = JSON.parse(event.data) as SSEUserDeleted;
+	source.addEventListener('user:delete', (event: MessageEvent) => {
+		console.info('Received SSE: user:delete');
+		const data = JSON.parse(event.data) as SSEUserDeleted;
 
-    Store.users.delete(data.userId);
-    if (data.deleteAllTraces) Store.users.deleteAllMessages(data.userId);
-  });
+		Store.users.delete(data.userId);
+		if (data.deleteAllTraces) Store.users.deleteAllMessages(data.userId);
+	});
 
-  // ------ MESSAGES ------
+	// ------ MESSAGES ------
 
-  source.addEventListener('message:create', (event: MessageEvent) => {
-    console.info('Received SSE: message:create');
-    const data = JSON.parse(event.data) as SSEMessage;
+	source.addEventListener('message:create', (event: MessageEvent) => {
+		console.info('Received SSE: message:create');
+		const data = JSON.parse(event.data) as SSEMessage;
 
-    Store.channels.sendMessage(data.message);
-    tick().then(() =>
-      AppState.bottomChatDiv?.scrollIntoView({ behavior: 'smooth' })
-    );
-  });
+		Store.channels.sendMessage(data.message);
+		tick().then(() => AppState.bottomChatDiv?.scrollIntoView({ behavior: 'smooth' }));
+	});
 
-  source.addEventListener('message:edit', (event: MessageEvent) => {
-    console.info('Received SSE: message:edit');
-    const data = JSON.parse(event.data) as SSEMessage;
+	source.addEventListener('message:edit', (event: MessageEvent) => {
+		console.info('Received SSE: message:edit');
+		const data = JSON.parse(event.data) as SSEMessage;
 
-    Store.messages.edit(data.message);
-  });
+		Store.messages.edit(data.message);
+	});
 
-  source.addEventListener('message:delete', (event: MessageEvent) => {
-    console.info('Received SSE: message:delete');
-    const data = JSON.parse(event.data) as SSEMessage;
+	source.addEventListener('message:delete', (event: MessageEvent) => {
+		console.info('Received SSE: message:delete');
+		const data = JSON.parse(event.data) as SSEMessage;
 
-    Store.messages.delete(data.message.channel_id, data.message.id);
-  });
+		Store.messages.delete(data.message.channel_id, data.message.id);
+	});
 
-  // ------ CATEGORIES ------
+	// ------ CATEGORIES ------
 
-  source.addEventListener('category:create', (event: MessageEvent) => {
-    console.info('Received SSE: category:create');
-    const data = JSON.parse(event.data) as Category;
-    let newCat: CategoryFull = {
-      ...data,
-      channels: [],
-    };
+	source.addEventListener('category:create', (event: MessageEvent) => {
+		console.info('Received SSE: category:create');
+		const data = JSON.parse(event.data) as Category;
+		let newCat: CategoryFull = {
+			...data,
+			channels: [],
+		};
 
-    Store.categories.add(newCat);
-  });
+		Store.categories.add(newCat);
+	});
 
-  source.addEventListener('category:edit', (event: MessageEvent) => {
-    console.info('Received SSE: category:edit');
-    const data = JSON.parse(event.data) as Category;
+	source.addEventListener('category:edit', (event: MessageEvent) => {
+		console.info('Received SSE: category:edit');
+		const data = JSON.parse(event.data) as Category;
 
-    const cat = Store.categories.findById(data.id);
-    if (!cat) return;
+		const cat = Store.categories.findById(data.id);
+		if (!cat) return;
 
-    let newCat: CategoryFull = {
-      ...data,
-      channels: cat.channels,
-    };
+		let newCat: CategoryFull = {
+			...data,
+			channels: cat.channels,
+		};
 
-    Store.categories.replace(newCat);
-  });
+		Store.categories.replace(newCat);
+	});
 
-  source.addEventListener('category:delete', (event: MessageEvent) => {
-    console.info('Received SSE: category:edit');
-    const data = JSON.parse(event.data) as Category;
+	source.addEventListener('category:delete', (event: MessageEvent) => {
+		console.info('Received SSE: category:edit');
+		const data = JSON.parse(event.data) as Category;
 
-    const cat = Store.categories.findById(data.id);
-    if (!cat) return;
+		const cat = Store.categories.findById(data.id);
+		if (!cat) return;
 
-    Store.categories.delete(cat.id);
-  });
+		Store.categories.delete(cat.id);
+	});
 
-  // ------ CHANNELS ------
+	// ------ CHANNELS ------
 
-  source.addEventListener('channel:create', (event: MessageEvent) => {
-    console.info('Received SSE: channel:create');
-    const data = JSON.parse(event.data) as SSEChannel;
-    let newChan: ChannelWithMessages = {
-      ...data.channel,
-      messages: [],
-      typedMessage: '',
-      page: 1,
-      hasMore: true,
-      pxFromBottom: null,
-    };
+	source.addEventListener('channel:create', (event: MessageEvent) => {
+		console.info('Received SSE: channel:create');
+		const data = JSON.parse(event.data) as SSEChannel;
+		let newChan: ChannelWithMessages = {
+			...data.channel,
+			messages: [],
+			typedMessage: '',
+			page: 1,
+			hasMore: true,
+			pxFromBottom: null,
+		};
 
-    // If this is the first channel created, set it as the current channel
-    if (!AppState.currentChannelId) {
-      AppState.currentChannelId = data.channel.id;
-    }
+		// If this is the first channel created, set it as the current channel
+		if (!AppState.currentChannelId) {
+			AppState.currentChannelId = data.channel.id;
+		}
 
-    Store.channels.add(data.categoryId, newChan);
-  });
+		Store.channels.add(data.categoryId, newChan);
+	});
 
-  source.addEventListener('channel:edit', (event: MessageEvent) => {
-    console.info('Received SSE: channel:edit');
-    const data = JSON.parse(event.data) as SSEChannel;
+	source.addEventListener('channel:edit', (event: MessageEvent) => {
+		console.info('Received SSE: channel:edit');
+		const data = JSON.parse(event.data) as SSEChannel;
 
-    const channel = Store.channels.findById(data.channel.id);
-    if (!channel) return;
+		const channel = Store.channels.findById(data.channel.id);
+		if (!channel) return;
 
-    let newChan: ChannelWithMessages = {
-      ...data.channel,
-      messages: channel.messages,
-      typedMessage: channel.typedMessage,
-      page: channel.page,
-      hasMore: channel.hasMore,
-      pxFromBottom: channel.pxFromBottom,
-    };
+		let newChan: ChannelWithMessages = {
+			...data.channel,
+			messages: channel.messages,
+			typedMessage: channel.typedMessage,
+			page: channel.page,
+			hasMore: channel.hasMore,
+			pxFromBottom: channel.pxFromBottom,
+		};
 
-    Store.channels.replace(data.categoryId, newChan);
-  });
+		Store.channels.replace(data.categoryId, newChan);
+	});
 
-  source.addEventListener('channel:delete', (event: MessageEvent) => {
-    console.info('Received SSE: channel:delete');
-    const data = JSON.parse(event.data) as SSEChannel;
+	source.addEventListener('channel:delete', (event: MessageEvent) => {
+		console.info('Received SSE: channel:delete');
+		const data = JSON.parse(event.data) as SSEChannel;
 
-    const channel = Store.channels.findById(data.channel.id);
-    if (!channel) return;
+		const channel = Store.channels.findById(data.channel.id);
+		if (!channel) return;
 
-    Store.channels.delete(data.categoryId, channel.id);
-  });
+		Store.channels.delete(data.categoryId, channel.id);
+	});
 
-  // ------ OTHER ------
+	// ------ OTHER ------
 
-  source.onerror = () => {
-    console.error('SSE error, browser will auto-retry');
-  };
-}
+	source.onerror = () => {
+		console.error('SSE error, browser will auto-retry');
+	};
+};

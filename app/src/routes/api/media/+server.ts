@@ -1,13 +1,13 @@
-import { CError } from '$lib/utils';
+import { CError } from '#lib/utils.ts';
 import { error, json } from '@sveltejs/kit';
-import { Auth } from '$lib/server/auth';
-import { ERROR_MAP } from '$lib/errors';
-import { SETTINGS } from '$lib/settings.js';
-import { MEDIA_TYPE } from '$lib/constants.js';
-import { ImageGen } from '$lib/server/utils.js';
+import { Auth } from '#lib/server/auth.ts';
+import { ERROR_MAP } from '#lib/errors.ts';
+import { SETTINGS } from '#lib/settings.js';
+import { MEDIA_TYPE } from '#lib/constants.js';
+import { ImageGen } from '#lib/server/utils.js';
 import fs from 'node:fs';
 import path from 'node:path';
-import { isRateLimited } from '$lib/server/ratelimits';
+import { isRateLimited } from '#lib/server/ratelimits.ts';
 
 const validatePutBody = (data: FormData) => {
 	const file = data.get('file');
@@ -28,7 +28,7 @@ const validatePutBody = (data: FormData) => {
 
 	return {
 		file,
-		purpose
+		purpose,
 	};
 };
 export const PUT = async ({ request, cookies, getClientAddress }) => {
@@ -58,7 +58,7 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 
 		fs.promises.writeFile(savePath + random + fileExt, inputBuffer);
 
-		return json({ filename: random + fileExt });
+		return Response.json({ filename: random + fileExt });
 	} catch (e) {
 		if (e instanceof CError) throw error(e.status, e.message);
 		throw error(500, ERROR_MAP.generalError);

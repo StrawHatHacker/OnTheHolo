@@ -4,10 +4,10 @@
 	import SunIcon from '@lucide/svelte/icons/sun';
 	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
 	import { toggleMode } from 'mode-watcher';
-	import { Store } from '$lib/stores.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { SETTINGS } from '$lib/settings';
-	import { AppHelper } from '$lib/utils';
+	import { Store } from '#lib/stores.svelte.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { SETTINGS } from '#lib/settings.ts';
+	import { AppHelper } from '#lib/utils.ts';
 
 	let currentChannel = $derived.by(() => {
 		return Store.channels.getCurrent();

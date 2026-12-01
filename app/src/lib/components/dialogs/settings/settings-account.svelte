@@ -1,14 +1,14 @@
 <script lang="ts">
-	import type { SessionWithUser } from '$lib/types';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { CError, DateHelper, genericRequest, handleRequestError } from '$lib/utils';
+	import type { SessionWithUser } from '#lib/types.ts';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { CError, DateHelper, genericRequest, handleRequestError } from '#lib/utils.ts';
 	import { invalidateAll } from '$app/navigation';
 	import { toast } from 'svelte-sonner';
-	import { Separator } from '$lib/components/ui/separator/index.js';
-	import { VerifyHuman } from '$lib/components/ui/verify-human/index.js';
-	import { Switch } from '$lib/components/ui/switch/index.js';
+	import { Separator } from '#lib/components/ui/separator/index.js';
+	import { VerifyHuman } from '#lib/components/ui/verify-human/index.js';
+	import { Switch } from '#lib/components/ui/switch/index.js';
 
 	let { session }: { session: SessionWithUser } = $props();
 

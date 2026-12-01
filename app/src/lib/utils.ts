@@ -2,10 +2,18 @@ import { error, redirect } from '@sveltejs/kit';
 import { clsx, type ClassValue } from 'clsx';
 import { toast } from 'svelte-sonner';
 import { twMerge } from 'tailwind-merge';
-import { MEDIA_FOLDERS, USER_ACTIVITY_STATUS, TERMINAL_COLORS, type ChannelTypeValues, type USER_ACTIVITY_STATUS_VALUES, type MediaPurposeValues, MEDIA_TYPE } from '$lib/constants';
-import { AppState } from '$lib/stores.svelte';
-import { SETTINGS } from '$lib/settings';
-import type { CategoryFull, ChannelWithMessages, User } from '$lib/types';
+import {
+	MEDIA_FOLDERS,
+	USER_ACTIVITY_STATUS,
+	TERMINAL_COLORS,
+	type ChannelTypeValues,
+	type USER_ACTIVITY_STATUS_VALUES,
+	type MediaPurposeValues,
+	MEDIA_TYPE,
+} from '#lib/constants.ts';
+import { AppState } from '#lib/stores.svelte.ts';
+import { SETTINGS } from '#lib/settings.ts';
+import type { CategoryFull, ChannelWithMessages, User } from '#lib/types.ts';
 
 export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
@@ -67,7 +75,7 @@ export const genericRequest = async <T>(
 		throw new CError(response.status, data.message);
 	}
 
-	return await response.json() as T;
+	return (await response.json()) as T;
 };
 
 export const handleRequestError = (e: unknown) => {
@@ -77,14 +85,10 @@ export const handleRequestError = (e: unknown) => {
 };
 
 export const report = {
-	info: (msg: string) =>
-		console.log(`${TERMINAL_COLORS.cyan}${msg}${TERMINAL_COLORS.reset}`),
-	success: (msg: string) =>
-		console.log(`${TERMINAL_COLORS.green}${msg}${TERMINAL_COLORS.reset}`),
-	warn: (msg: string) =>
-		console.log(`${TERMINAL_COLORS.yellow}${msg}${TERMINAL_COLORS.reset}`),
-	error: (msg: string) =>
-		console.log(`${TERMINAL_COLORS.red}${msg}${TERMINAL_COLORS.reset}`),
+	info: (msg: string) => console.log(`${TERMINAL_COLORS.cyan}${msg}${TERMINAL_COLORS.reset}`),
+	success: (msg: string) => console.log(`${TERMINAL_COLORS.green}${msg}${TERMINAL_COLORS.reset}`),
+	warn: (msg: string) => console.log(`${TERMINAL_COLORS.yellow}${msg}${TERMINAL_COLORS.reset}`),
+	error: (msg: string) => console.log(`${TERMINAL_COLORS.red}${msg}${TERMINAL_COLORS.reset}`),
 };
 
 export class DateHelper {
@@ -201,22 +205,22 @@ export const getUserActivityColor = (status: USER_ACTIVITY_STATUS_VALUES | (numb
 		case USER_ACTIVITY_STATUS.Online:
 			return 'status-online';
 		case USER_ACTIVITY_STATUS.Away:
-			return 'status-away'
+			return 'status-away';
 		case USER_ACTIVITY_STATUS.Offline:
-			return 'status-offline'
+			return 'status-offline';
 		case USER_ACTIVITY_STATUS.Do_Not_Disturb:
-			return 'status-dnd'
+			return 'status-dnd';
 		default:
-			return 'status-offline'
+			return 'status-offline';
 	}
-}
+};
 
 export const createMediaFormdata = (file: File, purpose: MediaPurposeValues) => {
 	const formData = new FormData();
 	formData.append('file', file);
 	formData.append('purpose', purpose.toString());
 	return formData;
-}
+};
 
 export const getMediaUrl = (filename: string, purpose: MediaPurposeValues) => {
 	let folder = '';
@@ -224,4 +228,4 @@ export const getMediaUrl = (filename: string, purpose: MediaPurposeValues) => {
 	else if (purpose === MEDIA_TYPE.bannerImage) folder = MEDIA_FOLDERS.bannerImages;
 
 	return `uploads/${folder}/${filename}`;
-}
+};

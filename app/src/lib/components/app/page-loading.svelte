@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Spinner } from '$lib/components/ui/spinner/index.js';
+	import { Spinner } from '#lib/components/ui/spinner/index.js';
 
 	let { pageStatus }: { pageStatus: 'init' | 'loading' | 'ready' | 'error' } = $props();
 </script>
@@ -10,7 +10,7 @@
 	<img src="logo.png" class="h-30 w-30" alt="logo" />
 	<div class="flex items-center gap-2">
 		{#if pageStatus === 'init'}
-		<Spinner class="inline size-6" />
+			<Spinner class="inline size-6" />
 			<span class="text-3xl">Loading...</span>
 		{:else if pageStatus === 'error'}
 			<span class="text-3xl text-destructive">Error fetching data.</span>
@@ -18,6 +18,6 @@
 	</div>
 
 	{#if pageStatus === 'error'}
-		<button class="underline text-2xl" onclick={() => window.location.reload()}>Retry</button>
+		<button class="text-2xl underline" onclick={() => window.location.reload()}>Retry</button>
 	{/if}
 </div>

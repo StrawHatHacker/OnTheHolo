@@ -1,5 +1,5 @@
 import type { LayoutServerLoad } from './$types';
-import { Auth } from '$lib/server/auth';
+import { Auth } from '#lib/server/auth.ts';
 import { redirect } from '@sveltejs/kit';
 
 export const load: LayoutServerLoad = async ({ cookies }) => {

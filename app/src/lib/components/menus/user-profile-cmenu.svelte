@@ -1,15 +1,15 @@
 <script lang="ts">
-	import * as Popover from '$lib/components/ui/popover/index.js';
-	import type { SessionWithUser, User } from '$lib/types';
-	import { AppHelper, getMediaUrl, getUserActivityColor } from '$lib/utils';
+	import * as Popover from '#lib/components/ui/popover/index.js';
+	import type { SessionWithUser, User } from '#lib/types.ts';
+	import { AppHelper, getMediaUrl, getUserActivityColor } from '#lib/utils.ts';
 	import type { Snippet } from 'svelte';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import { MEDIA_TYPE, USER_PRIVILEGE_STATUS } from '$lib/constants';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { MEDIA_TYPE, USER_PRIVILEGE_STATUS } from '#lib/constants.ts';
 	import { Button } from '../ui/button/index.js';
 	import PencilIcon from '@lucide/svelte/icons/pencil';
 	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
 	import SvelteMarkdown from '@humanspeak/svelte-markdown';
-	import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
+	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';
 
 	let {
 		children,
