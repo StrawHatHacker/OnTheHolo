@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Badge } from '$lib/components/ui/badge/index.js';
-	import { ENTITY_PREFIX, MEDIA_PURPOSE, USER_PRIVILEGE_STATUS, USER_STATUS } from '$lib/constants';
+	import { ENTITY_PREFIX, MEDIA_TYPE, USER_PRIVILEGE_STATUS, USER_STATUS } from '$lib/constants';
 	import { SETTINGS } from '$lib/settings';
 	import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
 	import TrashIcon from '@lucide/svelte/icons/trash';
@@ -120,7 +120,7 @@
 					{#if User?.profile_image}
 						<UserProfileCmenu user={User} align="center" side="bottom" {session}>
 							<img
-								src={getMediaUrl(User.profile_image, MEDIA_PURPOSE.profileImage)}
+								src={getMediaUrl(User.profile_image, MEDIA_TYPE.profileImage)}
 								alt="profile"
 								class="mt-1 size-10 shrink-0! rounded-full object-cover"
 							/>

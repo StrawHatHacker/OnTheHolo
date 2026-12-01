@@ -44,12 +44,12 @@ export const MEDIA_FOLDERS = {
   bannerImages: 'bannerImages',
 } as const;
 
-export const MEDIA_PURPOSE = {
+export const MEDIA_TYPE = {
   profileImage: 1,
   bannerImage: 2,
 } as const;
-export type MediaPurposeKeys = keyof typeof MEDIA_PURPOSE;
-export type MediaPurposeValues = typeof MEDIA_PURPOSE[MediaPurposeKeys];
+export type MediaPurposeKeys = keyof typeof MEDIA_TYPE;
+export type MediaPurposeValues = typeof MEDIA_TYPE[MediaPurposeKeys];
 
 export const MAX_TOKEN_AGE_SECONDS = SETTINGS.MAX_TOKEN_AGE_DAYS * 24 * 60 * 60;
 

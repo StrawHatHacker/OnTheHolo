@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { Users } from '$lib/stores.svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { getMediaUrl } from '$lib/utils';
 	import UserProfileCmenu from '$lib/components/menus/user-profile-cmenu.svelte';
 	import type { SessionWithUser } from '$lib/types';
-	import { MEDIA_PURPOSE } from '$lib/constants';
+	import UserProfileImage from '../user/user-profile-image.svelte';
 
 	let { session }: { session: SessionWithUser } = $props();
 </script>
@@ -17,15 +16,7 @@
 		{#each Users.getAll() as user}
 			<UserProfileCmenu {user} align="start" side="left" {session}>
 				<Button class="w-full justify-start text-sm" variant="ghost" size="xl">
-					{#if user.profile_image}
-						<img
-							src={getMediaUrl(user.profile_image, MEDIA_PURPOSE.profileImage)}
-							alt="profile"
-							class="size-8 rounded-full object-cover"
-						/>
-					{:else}
-						<div class="size-8 rounded-full bg-muted"></div>
-					{/if}
+					<UserProfileImage {user} />
 					<div class="flex flex-col items-start leading-none">
 						<h4>{user.username}</h4>
 						{#if user.activity_name}

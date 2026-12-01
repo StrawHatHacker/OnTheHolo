@@ -14,6 +14,10 @@
 	});
 </script>
 
+<svelte:head>
+	<title>Holo - {currentChannel?.name}</title>
+</svelte:head>
+
 <header
 	class="flex h-12 w-full shrink-0 items-center justify-between bg-white pr-1 pl-4 dark:bg-black"
 >

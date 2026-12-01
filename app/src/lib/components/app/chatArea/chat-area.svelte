@@ -42,6 +42,7 @@
 			hasMore = currentChannel?.hasMore ?? true;
 			contentToAdd = '';
 			messageToReplyTo = null;
+			scrollDown();
 		});
 	});
 

@@ -23,7 +23,7 @@
 	import { ERROR_MAP } from '$lib/errors';
 	import { toast } from 'svelte-sonner';
 	import { untrack } from 'svelte';
-	import { MEDIA_PURPOSE, USER_ACTIVITY_STATUS } from '$lib/constants';
+	import { MEDIA_TYPE, USER_ACTIVITY_STATUS } from '$lib/constants';
 	import { SETTINGS } from '$lib/settings';
 
 	let { session }: { session: SessionWithUser } = $props();
@@ -82,7 +82,7 @@
 			loading = true;
 
 			if (newPfp?.[0]) {
-				const formdata = createMediaFormdata(newPfp[0], MEDIA_PURPOSE.profileImage);
+				const formdata = createMediaFormdata(newPfp[0], MEDIA_TYPE.profileImage);
 				const res = await genericRequest<MediaUploadResponse>('/api/media', {
 					method: 'PUT',
 					body: formdata,
@@ -90,7 +90,7 @@
 				clonedUser.profile_image = res.filename || clonedUser.profile_image;
 			}
 			if (newBanner?.[0]) {
-				const formdata = createMediaFormdata(newBanner[0], MEDIA_PURPOSE.bannerImage);
+				const formdata = createMediaFormdata(newBanner[0], MEDIA_TYPE.bannerImage);
 				const res = await genericRequest<MediaUploadResponse>('/api/media', {
 					method: 'PUT',
 					body: formdata,
@@ -139,7 +139,7 @@
 								/>
 							{:else}
 								<img
-									src={getMediaUrl(clonedUser.profile_image, MEDIA_PURPOSE.profileImage)}
+									src={getMediaUrl(clonedUser.profile_image, MEDIA_TYPE.profileImage)}
 									alt=""
 									class="size-22 rounded-full border border-border object-cover"
 								/>
@@ -209,7 +209,7 @@
 									<Trash2Icon />
 								</Button>
 								<img
-									src={getMediaUrl(clonedUser.banner_image, MEDIA_PURPOSE.bannerImage)}
+									src={getMediaUrl(clonedUser.banner_image, MEDIA_TYPE.bannerImage)}
 									alt=""
 									class="h-full w-full rounded object-cover"
 								/>

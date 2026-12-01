@@ -17,7 +17,7 @@
 	import {
 		CHANNEL_TYPE,
 		ENTITY_PREFIX,
-		MEDIA_PURPOSE,
+		MEDIA_TYPE,
 		USER_PRIVILEGE_STATUS,
 	} from '$lib/constants';
 	import type { SessionWithUser } from '$lib/types';
@@ -191,7 +191,7 @@
 			>
 				{#if currentUser.profile_image}
 					<img
-						src={getMediaUrl(currentUser.profile_image, MEDIA_PURPOSE.profileImage)}
+						src={getMediaUrl(currentUser.profile_image, MEDIA_TYPE.profileImage)}
 						alt="profile"
 						class="mb-1 size-8 shrink-0 rounded-full object-cover"
 					/>

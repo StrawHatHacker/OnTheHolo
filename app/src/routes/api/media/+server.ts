@@ -3,7 +3,7 @@ import { error, json } from '@sveltejs/kit';
 import { Auth } from '$lib/server/auth';
 import { ERROR_MAP } from '$lib/errors';
 import { SETTINGS } from '$lib/settings.js';
-import { MEDIA_PURPOSE } from '$lib/constants.js';
+import { MEDIA_TYPE } from '$lib/constants.js';
 import { ImageGen } from '$lib/server/utils.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,10 +16,10 @@ const validatePutBody = (data: FormData) => {
 	if (!file || !(file instanceof File) || !purpose || Number.isNaN(purpose))
 		throw new CError(400, ERROR_MAP.generalError);
 
-	if (purpose === MEDIA_PURPOSE.profileImage) {
+	if (purpose === MEDIA_TYPE.profileImage) {
 		if (file.size > SETTINGS.MAX_PFP_FILE_SIZE)
 			throw new CError(400, ERROR_MAP.fileTooLarge + ' - Profile image');
-	} else if (purpose === MEDIA_PURPOSE.bannerImage) {
+	} else if (purpose === MEDIA_TYPE.bannerImage) {
 		if (file.size > SETTINGS.MAX_BANNER_FILE_SIZE)
 			throw new CError(400, ERROR_MAP.fileTooLarge + ' - Banner image');
 	} else {
@@ -42,9 +42,9 @@ export const PUT = async ({ request, cookies, getClientAddress }) => {
 
 		let savePath = '';
 
-		if (data.purpose === MEDIA_PURPOSE.profileImage) {
+		if (data.purpose === MEDIA_TYPE.profileImage) {
 			savePath = path.join(ImageGen.profileImagePath);
-		} else if (data.purpose === MEDIA_PURPOSE.bannerImage) {
+		} else if (data.purpose === MEDIA_TYPE.bannerImage) {
 			savePath = path.join(ImageGen.bannerImagePath);
 		} else {
 			throw new CError(400, ERROR_MAP.generalError);

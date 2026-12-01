@@ -4,7 +4,7 @@
 	import { AppHelper, getMediaUrl, getUserActivityColor } from '$lib/utils';
 	import type { Snippet } from 'svelte';
 	import { Badge } from '$lib/components/ui/badge/index.js';
-	import { MEDIA_PURPOSE, USER_PRIVILEGE_STATUS } from '$lib/constants';
+	import { MEDIA_TYPE, USER_PRIVILEGE_STATUS } from '$lib/constants';
 	import { Button } from '../ui/button/index.js';
 	import PencilIcon from '@lucide/svelte/icons/pencil';
 	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
@@ -41,14 +41,14 @@
 			<div class="z-50 aspect-19/9 w-full bg-accent"></div>
 		{:else}
 			<img
-				src={getMediaUrl(user.banner_image, MEDIA_PURPOSE.bannerImage)}
+				src={getMediaUrl(user.banner_image, MEDIA_TYPE.bannerImage)}
 				alt=""
 				class="z-50 aspect-19/9 object-cover"
 			/>
 		{/if}
 		<div class="absolute top-18 left-2 z-50 rounded-full bg-muted">
 			<img
-				src={getMediaUrl(user.profile_image, MEDIA_PURPOSE.profileImage)}
+				src={getMediaUrl(user.profile_image, MEDIA_TYPE.profileImage)}
 				alt=""
 				class="size-18 rounded-full border-2 border-muted object-cover"
 			/>

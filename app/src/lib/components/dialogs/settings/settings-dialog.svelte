@@ -10,7 +10,7 @@
 	import { genericRequest, getMediaUrl, handleRequestError } from '$lib/utils';
 	import { Separator } from '$lib/components/ui/separator/index.js';
 	import type { SessionWithUser } from '$lib/types';
-	import { MEDIA_PURPOSE } from '$lib/constants';
+	import { MEDIA_TYPE } from '$lib/constants';
 	import FaceSmileIcon from '@lucide/svelte/icons/face-slightly-smiling';
 	import SettingsAccount from './settings-account.svelte';
 	import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
@@ -55,7 +55,7 @@
 			<li class="mb-6 ml-2 flex items-center gap-2">
 				{#if session?.user.profile_image}
 					<img
-						src={getMediaUrl(session.user.profile_image, MEDIA_PURPOSE.profileImage)}
+						src={getMediaUrl(session.user.profile_image, MEDIA_TYPE.profileImage)}
 						alt="profile"
 						class="mb-1 size-6 shrink-0 rounded-full object-cover"
 					/>
